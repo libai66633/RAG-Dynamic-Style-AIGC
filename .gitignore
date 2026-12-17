@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+venv/
+workspace/
+diffusiondb/
+*.safetensors
+*.pt
+*.pth
+*.db
+.hf_cache/
+.DS_Store

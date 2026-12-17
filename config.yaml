@@ -1,0 +1,50 @@
+# Configuration for Retrieval-Augmented Diffusion with Dynamic Style Adaptation
+project_root: ./workspace
+diffusiondb_dir: ./diffusiondb
+
+styles:
+  - cyberpunk
+  - anime
+  - oil_painting
+  - 3d_render
+
+neutral_tokens:
+  cyberpunk: zwxaa
+  anime: zwxbb
+  oil_painting: zwxcc
+  3d_render: zwxdd
+
+# Dataset split
+per_style_train: 250
+per_style_test: 50
+disjoint_clf_per_style: 200
+image_size: 1024
+seed: 42
+
+# Backbones
+sdxl_base: stabilityai/stable-diffusion-xl-base-1.0
+controlnet_canny: diffusers/controlnet-canny-sdxl-1.0
+clip_model: ViT-L-14
+clip_pretrained: openai
+embed_dim: 768
+
+# Milvus & Retrieval-Augmented Gate
+milvus_uri: ./workspace/milvus/milvus.db
+sketch_collection: design_sketches
+retrieval_topk: 10
+retrieval_tau: 0.07
+router_l2_reg: 0.0001
+top_k_fusion: 2
+dual_trigger_threshold: 0.15
+
+# LoRA & Generation Defaults
+lora_rank: 32
+lora_train_steps: 600
+lora_lr: 0.0002
+lora_snr_gamma: 5.0
+lora_noise_offset: 0.05
+lora_scale: 1.1
+cond_scale: 0.7
+num_inference_steps: 30
+guidance_scale: 7.0
+static_style: anime
